@@ -1,0 +1,491 @@
+
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tamim Studio | Premium Graphic Design Services</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #ffffff;
+      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(1deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 15px rgba(255, 180, 0, 0.2); }
+      50% { box-shadow: 0 0 30px rgba(255, 180, 0, 0.5); }
+      100% { box-shadow: 0 0 15px rgba(255, 180, 0, 0.2); }
+    }
+
+    section {
+      padding: 100px 8%;
+      animation: fadeIn 1s ease-out forwards;
+    }
+
+    .gold {
+      color: #ffb400;
+      background: linear-gradient(45deg, #ffb400, #ffe17d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 180, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffb400;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: .3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffb400;
+      text-shadow: 0 0 10px rgba(255, 180, 0, 0.5);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      padding-top: 140px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #b0b0b0;
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 35px;
+      background: linear-gradient(135deg, #ffb400, #cc9000);
+      color: #000;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: .4s;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(255, 180, 0, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffb400;
+      border: 2px solid #ffb400;
+    }
+
+    .btn-outline:hover {
+      background: #ffb400;
+      color: #000;
+    }
+
+    .hero-img {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 180, 0, 0.3);
+      animation: float 6s ease-in-out infinite, glow 4s infinite;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 38px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: #ffb400;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    /* SERVICES SECTION */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #121212;
+      padding: 40px 30px;
+      border-radius: 15px;
+      transition: .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .service-card i {
+      font-size: 40px;
+      color: #ffb400;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .service-card p {
+      color: #a0a0a0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      background: #161616;
+      border-color: rgba(255, 180, 0, 0.4);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* PORTFOLIO / GALLERY SECTION */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transition: .5s ease;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.2), #000000 95%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .portfolio-overlay h3 {
+      font-size: 24px;
+      color: #ffb400;
+      margin-bottom: 5px;
+    }
+
+    .portfolio-overlay p {
+      color: #e0e0e0;
+      font-size: 14px;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-5px);
+      border-color: #ffb400;
+      box-shadow: 0 15px 35px rgba(255, 180, 0, 0.2);
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    /* CONTACT SECTION */
+    .contact {
+      background: #0d0d0d;
+      text-align: center;
+      border-top: 1px solid rgba(255, 180, 0, 0.05);
+    }
+
+    .contact-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .contact-info {
+      background: #121212;
+      padding: 30px 50px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      min-width: 280px;
+      transition: 0.3s;
+    }
+
+    .contact-info:hover {
+      border-color: #ffb400;
+      transform: scale(1.05);
+    }
+
+    .contact-info i {
+      font-size: 30px;
+      color: #ffb400;
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 30px;
+      text-align: center;
+      background: #050505;
+      color: #777;
+      border-top: 1px solid rgba(255, 255, 255, 0.02);
+      font-size: 14px;
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 768px) {
+      nav { padding: 20px 5%; }
+      nav ul { display: none; } /* সরলতার জন্য মোবাইলে মেনু হাইড রাখা হয়েছে */
+      .hero { flex-direction: column; text-align: center; padding-top: 120px; }
+      .hero-text h1 { font-size: 36px; }
+      .btn-container { justify-content: center; }
+      section { padding: 60px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-palette"></i> TAMIM <span style="color:#fff;">STUDIO</span>
+    </div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Creative <span class="gold">Design Solutions</span> For Your Brand</h1>
+      <p>আমরা আপনার ব্র্যান্ডকে অন্যদের থেকে আলাদা এবং আকর্ষণীয় করতে প্রিমিয়াম কোয়ালিটির গ্রাফিক ডিজাইন এবং ক্রিয়েটিভ সলিউশন প্রদান করি। ১০০% স্যাটিসফ্যাকশন ও দ্রুত ডেলিভারির নিশ্চয়তা!</p>
+      <div class="btn-container">
+        <a href="#portfolio" class="btn">আমার কাজ দেখুন</a>
+        <a href="#contact" class="btn btn-outline">যোগাযোগ করুন</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="tamim2.png" alt="Tamim Graphic Design Services">
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <h2 class="section-title">My <span class="gold">Services</span></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fa-solid fa-pen-nib"></i>
+        <h3>Logo Design</h3>
+        <p>আপনার ব্যবসার জন্য প্রফেশনাল এবং ইউনিক লোগো ডিজাইন।</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-bullhorn"></i>
+        <h3>Branding Design</h3>
+        <p>সম্পূর্ণ ব্র্যান্ড আইডেন্টিটি এবং কালার গাইডলাইন তৈরি।</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-icons"></i>
+        <h3>Social Media Design</h3>
+        <p>ফেসবুক, ইউটিউব থাম্বনেইল এবং সোশ্যাল মিডিয়া পোস্ট ব্যানার।</p>
+      </div>
+      <div class="service-card">
+        <i class="fa-solid fa-shirt"></i>
+        <h3>T-Shirt Design</h3>
+        <p>আধুনিক কাস্টম টাইপোগ্রাফি এবং ইলাস্ট্রেশন টি-শার্ট ডিজাইন।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <h2 class="section-title">Our Best <span class="gold">Works</span></h2>
+    <div class="portfolio-grid">
+      
+      <div class="portfolio-item">
+        <img src="ChatGPT Image May 20, 2026, 09_51_31 PM.png" alt="Graphic Design Course Banner">
+        <div class="portfolio-overlay">
+          <h3>Graphic Design Full Course</h3>
+          <p>Bangla Tutorial Banner Design</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="tamim3.png" alt="Food Vlog Banner">
+        <div class="portfolio-overlay">
+          <h3>Food Vlog Banner</h3>
+          <p>Attractive & High-Quality Food Vlog Thumbnail</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="ChatGPT Image May 20, 2026, 09_51_35 PM.png" alt="T-Shirt Design">
+        <div class="portfolio-overlay">
+          <h3>Typography T-Shirt Design</h3>
+          <p>Create Your Own Future - Vector File</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="ChatGPT Image May 20, 2026, 09_51_42 PM.png" alt="Tamim Design Showcase">
+        <div class="portfolio-overlay">
+          <h3>All-in-One Social Showcase</h3>
+          <p>Travel, Food, Corporate Design Layouts</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="tamim1.jpg" alt="Al-Aqsa International Madrasah Logo">
+        <div class="portfolio-overlay">
+          <h3>Islamic Creative Logo</h3>
+          <p>Al-Aqsa International Madrasah Official Logo</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Let's Work <span class="gold">Together!</span></h2>
+    <p style="color: #b0b0b0; max-width: 600px; margin: -30px auto 40px auto; line-height: 1.6;">আপনার ব্র্যান্ডের ডিজাইন প্রজেক্ট শুরু করতে চান? এখনই নিচে দেওয়া মাধ্যমে সরাসরি যোগাযোগ করুন।</p>
+    
+    <div class="contact-container">
+      <div class="contact-info">
+        <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+        <p>WhatsApp</p>
+        <span style="color: #a0a0a0; display:block; margin-top:5px;">01631502205</span>
+      </div>
+      <div class="contact-info">
+        <i class="fa-solid fa-envelope" style="color: #ea4335;"></i>
+        <p>Email</p>
+        <span style="color: #a0a0a0; display:block; margin-top:5px;">htamim9353@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Tamim Studio. All Rights Reserved. Designed with Style.</p>
+  </footer>
+
+</body>
+</html>
